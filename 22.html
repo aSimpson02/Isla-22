@@ -61,7 +61,6 @@ h1, h2 { margin: 0 0 16px; color: var(--mint); line-height: 1.1; text-wrap: bala
 h2 { font-size: clamp(22px, 3vw, 28px); }
 
 .hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: center; }
-.tag { display: inline-block; font-size: 13px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--mint); color: var(--mint); }
 .hero h1 { font-size: clamp(56px, 11vw, 120px); margin: 12px 0 6px; text-shadow: 0 0 24px rgba(181,245,231,.5); }
 .hero p { margin: 0 0 20px; max-width: 36ch; }
 .btn {
@@ -78,21 +77,6 @@ h2 { font-size: clamp(22px, 3vw, 28px); }
 .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .45s ease-in-out infinite alternate; }
 .flame.out { opacity: 0; transition: opacity .4s; }
 @keyframes flick { to { transform: scale(.85,1.12) rotate(3deg); } }
-
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.fact { padding: 16px; border-radius: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(181,245,231,.35); }
-.fact b { display: block; font-size: 13px; font-weight: 400; opacity: .7; }
-.fact span { font-size: 19px; font-weight: 700; color: var(--mint); }
-
-.letter { max-width: 68ch; }
-.letter p { margin: 0 0 12px; }
-.stamp { display: inline-block; transform: rotate(-5deg); border: 2px solid var(--pink); color: var(--pink); font-weight: 700; padding: 4px 12px; border-radius: 8px; margin-top: 6px; }
-
-.press { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-.press article { border-top: 2px solid var(--mint); padding-top: 10px; }
-.press h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
-.press p { margin: 0 0 6px; }
-.press small { opacity: .65; }
 
 form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 input, textarea {
@@ -118,14 +102,19 @@ footer a { color: var(--mint); }
 .viewer.open { display: block; }
 .viewer iframe { width: 100%; height: 100%; border: 0; border-radius: 18px; background: #0d1513; }
 .viewer .close { position: absolute; top: calc(24px + env(safe-area-inset-top)); left: 24px; z-index: 2; }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 12px; }
-.gallery a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 260px 260px; gap: 14px; }
+.gallery a { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
-.gallery .tall { grid-row: span 2; }
-.gallery .wide { grid-column: span 2; }
+.g-collage { grid-column: 1; grid-row: 1 / span 2; }
+.g-lab { grid-column: 2 / span 2; grid-row: 1; }
+.g-msg { grid-column: 2; grid-row: 2; padding: 22px; border-radius: 18px; background: rgba(0,0,0,.35); border: 1px solid rgba(181,245,231,.35); display: flex; flex-direction: column; justify-content: center; }
+.g-msg p { margin: 0 0 8px; }
+.g-msg .big { font-family: "Permanent Marker", cursive; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; color: var(--mint); margin-bottom: 12px; }
+.g-msg .sign { font-family: "Permanent Marker", cursive; color: var(--pink); margin: 8px 0 0; font-size: 18px; }
+.g-pic { grid-column: 3; grid-row: 2; }
 @media (hover: hover) { .gallery a:hover img { transform: scale(1.04); } }
 .hero h1 { font-family: "Rubik Spray Paint", "Permanent Marker", cursive; font-weight: 400; letter-spacing: .02em; }
-h2, nav .logo, .press h3, .stamp, .tag, .btn, .fact span, .note b { font-family: "Permanent Marker", cursive; font-weight: 400; letter-spacing: .03em; }
+h2, nav .logo, .btn, .note b { font-family: "Permanent Marker", cursive; font-weight: 400; letter-spacing: .03em; }
 h2 { font-size: clamp(26px, 3.4vw, 34px); }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9; }
 
@@ -136,9 +125,11 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); }
   nav::-webkit-scrollbar { display: none; }
   nav a, nav .logo { flex: none; white-space: nowrap; }
   nav .logo { margin-right: 4px; }
-  .gallery { grid-template-columns: 1fr; grid-auto-rows: 200px; }
-  .gallery .tall { grid-row: span 3; }
-  .gallery .wide { grid-column: auto; }
+  .gallery { grid-template-columns: 1fr; grid-template-rows: none; }
+  .g-msg { grid-column: 1; grid-row: 1; }
+  .g-collage { grid-column: 1; grid-row: 2; height: 560px; }
+  .g-lab { grid-column: 1; grid-row: 3; height: 240px; }
+  .g-pic { grid-column: 1; grid-row: 4; height: 320px; }
   .viewer { padding-left: 8px; padding-right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .flame { animation: none; } html { scroll-behavior: auto; } }
@@ -148,10 +139,7 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); }
 
 <nav class="glass">
   <span class="logo">ISLA ✧ 22</span>
-  <a href="#facts">fact file</a>
-  <a href="#statement">statement</a>
   <a href="#gallery">gallery</a>
-  <a href="#press">press</a>
   <a href="#wishes">wishes</a>
   <a href="index.html" data-open>21</a>
   <a href="game.html" data-open>game 1</a>
@@ -161,7 +149,6 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); }
 <main>
   <section class="glass hero" id="home">
     <div>
-      <span class="tag">the official website</span>
       <h1>Isla 22</h1>
       <p>Officially one year more iconic. Happy birthday x</p>
       <div class="btns">
@@ -196,44 +183,17 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); }
     </div>
   </section>
 
-  <section class="glass" id="facts">
-    <h2>official fact file</h2>
-    <div class="facts">
-      <div class="fact"><b>title</b><span>birthday girl</span></div>
-      <div class="fact"><b>age</b><span>22 (finally)</span></div>
-      <div class="fact"><b>rank</b><span>favourite sister</span></div>
-      <div class="fact"><b>day job</b><span>co-founder, LIBA</span></div>
-      <div class="fact"><b>business partner</b><span>Annabel</span></div>
-      <div class="fact"><b>status</b><span>legendary</span></div>
-    </div>
-  </section>
-
-  <section class="glass" id="statement">
-    <h2>statement from the press office</h2>
-    <div class="letter">
-      <p>Happy 22nd my love ✧</p>
-      <p>Hope you have the bestest days, more life to you!</p>
-      <p>Can't wait to see you soon &lt;3</p>
-      <p>Annabel x</p>
-      <span class="stamp">officially approved</span>
-    </div>
-  </section>
-
   <section class="glass" id="gallery">
-    <h2>official gallery</h2>
     <div class="gallery">
-      <a class="tall" href="images/_%20(2).jpeg" target="_blank"><img src="images/_%20(2).jpeg" alt="Isla collage" loading="lazy"></a>
-      <a class="wide" href="images/IMG_9354.jpg" target="_blank"><img src="images/IMG_9354.jpg" alt="Isla at work in the lab" loading="lazy"></a>
-      <a class="wide" href="images/IMG_9351.jpg" target="_blank"><img src="images/IMG_9351.jpg" alt="Isla" loading="lazy"></a>
-    </div>
-  </section>
-
-  <section class="glass" id="press">
-    <h2>latest press</h2>
-    <div class="press">
-      <article><h3>Local woman turns 22, somehow even cooler</h3><p>Experts confirm the trend shows no sign of slowing down.</p><small>The Sister Times</small></article>
-      <article><h3>LIBA co-founder spotted eating birthday cake</h3><p>Sources say it was "a reasonable amount".</p><small>Business Weekly-ish</small></article>
-      <article><h3>Isla named sister of the year, again</h3><p>The judging panel (one sister) decided in record time.</p><small>The Annabel Gazette</small></article>
+      <a class="g-collage" href="images/_%20(2).jpeg" target="_blank"><img src="images/_%20(2).jpeg" alt="Isla collage" loading="lazy"></a>
+      <a class="g-lab" href="images/IMG_9354.jpg" target="_blank"><img src="images/IMG_9354.jpg" alt="Isla at work in the lab" loading="lazy"></a>
+      <div class="g-msg" id="message">
+        <p class="big">Happy 22nd my love ✧</p>
+        <p>Hope you have the bestest days, more life to you!</p>
+        <p>Can't wait to see you soon &lt;3</p>
+        <p class="sign">Annabel x</p>
+      </div>
+      <a class="g-pic" href="images/IMG_9351.jpg" target="_blank"><img src="images/IMG_9351.jpg" alt="Isla" loading="lazy"></a>
     </div>
   </section>
 
@@ -264,7 +224,7 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); }
 <script>
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let wishes = [{ who: 'Annabel', msg: 'Happy birthday to the best sister and co-founder ever x' }];
+  let wishes = [{ who: 'Annabel', msg: 'Happy birthday to the best sister ever x' }];
   try { const s = JSON.parse(localStorage.getItem('isla22-wishes')); if (Array.isArray(s) && s.length) wishes = s; } catch (e) {}
   const wall = document.getElementById('wall');
   const render = () => {
