@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Isla 22 ✧ Official Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint: #b5f5e7;
+  --mint-deep: #338271;
+  --text: #e6e6e6;
+  --glass: rgba(10,30,26,0.18);
+  --edge: rgba(255,255,255,0.35);
+  --pink: #ff7f9b;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: #0d1513;
+  font: 15px/1.6 "IBM Plex Mono", monospace;
+  color: var(--text);
+  overflow-x: clip;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: url("images/ -8.jpg") center / cover no-repeat;
+}
+a { color: inherit; }
+h1, h2, p, span, b, h3, small, nav a { text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+nav.glass, .player.glass { background: rgba(10,30,26,0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+nav {
+  position: sticky; top: 14px; z-index: 5;
+  margin: 14px auto 0; width: min(1100px, calc(100% - 28px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
+  padding: 10px 20px;
+}
+nav .logo { margin-right: auto; font-weight: 700; color: var(--mint); letter-spacing: .08em; }
+nav a { text-decoration: none; padding: 10px 2px; font-size: 14px; }
+nav a:hover, nav a:focus-visible { color: var(--mint); }
+
+main { width: min(1100px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 130px; display: grid; gap: 22px; }
+section { padding: clamp(20px, 4vw, 40px); }
+h1, h2 { margin: 0 0 16px; color: var(--mint); line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(22px, 3vw, 28px); }
+
+.hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: center; }
+.tag { display: inline-block; font-size: 13px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--mint); color: var(--mint); }
+.hero h1 { font-size: clamp(56px, 11vw, 120px); margin: 12px 0 6px; text-shadow: 0 0 24px rgba(181,245,231,.5); }
+.hero p { margin: 0 0 20px; max-width: 36ch; }
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+  padding: 10px 20px; border-radius: 999px;
+  background: rgba(0,0,0,0.55); color: var(--mint); border: 1px solid var(--mint);
+  transition: .2s ease;
+}
+.btn:hover { background: var(--mint); color: #0d1513; }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.fig { position: relative; min-height: 340px; }
+.fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .45s ease-in-out infinite alternate; }
+.flame.out { opacity: 0; transition: opacity .4s; }
+@keyframes flick { to { transform: scale(.85,1.12) rotate(3deg); } }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.fact { padding: 16px; border-radius: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(181,245,231,.35); }
+.fact b { display: block; font-size: 13px; font-weight: 400; opacity: .7; }
+.fact span { font-size: 19px; font-weight: 700; color: var(--mint); }
+
+.letter { max-width: 68ch; }
+.letter p { margin: 0 0 12px; }
+.stamp { display: inline-block; transform: rotate(-5deg); border: 2px solid var(--pink); color: var(--pink); font-weight: 700; padding: 4px 12px; border-radius: 8px; margin-top: 6px; }
+
+.press { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.press article { border-top: 2px solid var(--mint); padding-top: 10px; }
+.press h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+.press p { margin: 0 0 6px; }
+.press small { opacity: .65; }
+
+form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+input, textarea {
+  font: inherit; font-size: 16px; color: #fff; min-height: 44px;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(0,0,0,0.4); border: 1px solid var(--edge);
+}
+input::placeholder, textarea::placeholder { color: rgba(230,230,230,.6); }
+input { flex: 1 1 160px; } textarea { flex: 3 1 260px; resize: vertical; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.note { background: var(--mint); color: #173e32; border-radius: 6px; padding: 14px 16px; transform: rotate(var(--r)); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.note p { margin: 0 0 8px; } .note b { font-size: 13px; }
+
+footer { text-align: center; padding: 10px 0 30px; font-size: 13px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+footer a { color: var(--mint); }
+.player { position: fixed; right: 14px; bottom: 14px; z-index: 30; width: min(360px, calc(100% - 28px)); padding: 10px; }
+.player-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 8px; font-size: 13px; color: var(--mint); }
+.player-bar button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--mint); cursor: pointer; min-height: 32px; padding: 0 6px; }
+.player iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; }
+.player.min iframe { height: 0; }
+.player.min .player-bar { padding-bottom: 0; }
+.viewer { position: fixed; inset: 0; z-index: 20; display: none; background: rgba(0,0,0,.6); padding: 14px 14px 130px; }
+.viewer.open { display: block; }
+.viewer iframe { width: 100%; height: 100%; border: 0; border-radius: 18px; background: #0d1513; }
+.viewer .close { position: absolute; top: 24px; left: 24px; z-index: 2; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9; }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; }
+  .fig { min-height: 280px; }
+  nav .logo { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .flame { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="glass">
+  <span class="logo">ISLA ✧ 22</span>
+  <a href="#facts">fact file</a>
+  <a href="#statement">statement</a>
+  <a href="#press">press</a>
+  <a href="#wishes">wishes</a>
+  <a href="index.html" data-open>21</a>
+  <a href="game.html" data-open>game 1</a>
+  <a href="game2.html" data-open>game 2</a>
+</nav>
+
+<main>
+  <section class="glass hero" id="home">
+    <div>
+      <span class="tag">the official website</span>
+      <h1>Isla 22</h1>
+      <p>Sister. Co-founder. Icon. Officially one year more iconic. Happy birthday x</p>
+      <div class="btns">
+        <button class="btn" id="blow">blow out the candles</button>
+        <button class="btn" id="relight">relight</button>
+      </div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 360" role="img" aria-label="Birthday cake with 22 candles on top">
+        <defs>
+          <linearGradient id="t" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eafff9"/><stop offset="1" stop-color="#b5f5e7"/></linearGradient>
+          <linearGradient id="b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6fcfb8"/><stop offset="1" stop-color="#338271"/></linearGradient>
+          <g id="c">
+            <rect x="-6" y="-58" width="12" height="58" rx="4" fill="#fff"/>
+            <rect x="-6" y="-46" width="12" height="6" fill="#ff7f9b"/>
+            <rect x="-6" y="-24" width="12" height="6" fill="#ff7f9b"/>
+            <path class="flame" d="M0-88c9 12 10 20 0 26c-10-6-9-14 0-26z" fill="#fff6b0" stroke="#ffb347" stroke-width="2"/>
+          </g>
+        </defs>
+        <ellipse cx="200" cy="334" rx="168" ry="18" fill="#000" opacity=".3"/>
+        <ellipse cx="200" cy="324" rx="172" ry="20" fill="#f4f4f4"/>
+        <rect x="55" y="228" width="290" height="96" rx="14" fill="url(#b)"/>
+        <ellipse cx="200" cy="228" rx="145" ry="20" fill="#6fcfb8"/>
+        <rect x="95" y="152" width="210" height="80" rx="12" fill="url(#t)"/>
+        <ellipse cx="200" cy="152" rx="105" ry="16" fill="#fff"/>
+        <path d="M95 166q15 22 30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#ff7f9b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M55 250q18 24 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0" fill="none" stroke="#eafff9" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#ff7f9b"><circle cx="90" cy="290" r="5"/><circle cx="150" cy="305" r="5"/><circle cx="215" cy="288" r="5"/><circle cx="280" cy="306" r="5"/><circle cx="320" cy="286" r="5"/></g>
+        <use href="#c" x="150" y="150"/><use href="#c" x="185" y="144"/><use href="#c" x="215" y="144"/><use href="#c" x="250" y="150"/>
+        <text x="200" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="34" fill="#338271">22</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="glass" id="facts">
+    <h2>official fact file</h2>
+    <div class="facts">
+      <div class="fact"><b>title</b><span>birthday girl</span></div>
+      <div class="fact"><b>age</b><span>22 (finally)</span></div>
+      <div class="fact"><b>rank</b><span>favourite sister</span></div>
+      <div class="fact"><b>day job</b><span>co-founder, LIBA</span></div>
+      <div class="fact"><b>business partner</b><span>Annabel</span></div>
+      <div class="fact"><b>status</b><span>legendary</span></div>
+    </div>
+  </section>
+
+  <section class="glass" id="statement">
+    <h2>statement from the press office</h2>
+    <div class="letter">
+      <p>Happy 22nd my love ✧</p>
+      <p>Hope you have the bestest days, more life to you!</p>
+      <p>Can't wait to see you soon &lt;3</p>
+      <p>Annabel x</p>
+      <span class="stamp">officially approved</span>
+    </div>
+  </section>
+
+  <section class="glass" id="press">
+    <h2>latest press</h2>
+    <div class="press">
+      <article><h3>Local woman turns 22, somehow even cooler</h3><p>Experts confirm the trend shows no sign of slowing down.</p><small>The Sister Times</small></article>
+      <article><h3>LIBA co-founder spotted eating birthday cake</h3><p>Sources say it was "a reasonable amount".</p><small>Business Weekly-ish</small></article>
+      <article><h3>Isla named sister of the year, again</h3><p>The judging panel (one sister) decided in record time.</p><small>The Annabel Gazette</small></article>
+    </div>
+  </section>
+
+  <section class="glass" id="wishes">
+    <h2>wishes wall</h2>
+    <form id="f">
+      <input id="who" placeholder="your name" maxlength="40" required aria-label="Your name">
+      <textarea id="msg" rows="1" placeholder="your birthday wish for Isla" maxlength="240" required aria-label="Your wish"></textarea>
+      <button class="btn">pin it ✧</button>
+    </form>
+    <div class="wall" id="wall"></div>
+  </section>
+</main>
+
+<footer>© 2026 Isla. All rights reserved. Approved by the Ministry of Sisters. <a href="index.html" data-open>visit the 21st archive</a></footer>
+
+<div class="viewer" id="viewer">
+  <button class="btn close" id="close">← back to 22</button>
+  <iframe id="frame" title="Isla page"></iframe>
+</div>
+
+<div class="player glass" id="player">
+  <div class="player-bar"><span>♫ Isla's playlist</span><button id="mini">hide</button></div>
+  <iframe src="https://open.spotify.com/embed/playlist/0bm4gV7FtVlp43ihsXWBRQ" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify playlist"></iframe>
+</div>
+
+<canvas id="confetti"></canvas>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let wishes = [{ who: 'Annabel', msg: 'Happy birthday to the best sister and co-founder ever x' }];
+  try { const s = JSON.parse(localStorage.getItem('isla22-wishes')); if (Array.isArray(s) && s.length) wishes = s; } catch (e) {}
+  const wall = document.getElementById('wall');
+  const render = () => {
+    wall.innerHTML = wishes.map((w, i) => `<div class="note" style="--r:${(i % 3 - 1) * 1.5}deg"><p>${esc(w.msg)}</p><b>${esc(w.who)}</b></div>`).join('');
+  };
+  render();
+
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  const cols = ['#b5f5e7', '#ff7f9b', '#ffffff', '#338271'];
+  let bits = [], raf = 0;
+  const tick = () => {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    bits.forEach(b => {
+      b.x += b.vx; b.y += b.vy; b.vy += .35; b.r += .1;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); cx.restore();
+    });
+    bits = bits.filter(b => b.y < cv.height + 20);
+    raf = bits.length ? requestAnimationFrame(tick) : 0;
+  };
+  const burst = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cv.width = innerWidth; cv.height = innerHeight;
+    for (let i = 0; i < 160; i++) bits.push({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, s: Math.random() * 8 + 4, c: cols[i % 4], r: Math.random() * 6 });
+    if (!raf) tick();
+  };
+
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const who = document.getElementById('who'), msg = document.getElementById('msg');
+    if (!who.value.trim() || !msg.value.trim()) return;
+    wishes = [{ who: who.value.trim(), msg: msg.value.trim() }, ...wishes];
+    try { localStorage.setItem('isla22-wishes', JSON.stringify(wishes)); } catch (e) {}
+    who.value = ''; msg.value = ''; render(); burst();
+  });
+
+  const viewer = document.getElementById('viewer'), frame = document.getElementById('frame');
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); frame.src = a.getAttribute('href'); viewer.classList.add('open');
+  }));
+  document.getElementById('close').addEventListener('click', () => { viewer.classList.remove('open'); frame.src = 'about:blank'; });
+  const player = document.getElementById('player'), mini = document.getElementById('mini');
+  mini.addEventListener('click', () => { const m = player.classList.toggle('min'); mini.textContent = m ? 'show' : 'hide'; });
+
+  const flames = () => document.querySelectorAll('.flame');
+  document.getElementById('blow').addEventListener('click', () => { flames().forEach(f => f.classList.add('out')); burst(); });
+  document.getElementById('relight').addEventListener('click', () => flames().forEach(f => f.classList.remove('out')));
+}
+</script>
+</body>
+</html>
