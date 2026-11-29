@@ -15,17 +15,20 @@ if (window.self !== window.top) document.documentElement.classList.add('framed')
 
 body {
   margin: 0;
-  background-image: url("images/ -8.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   font-family: "IBM Plex Mono", monospace;
   color: var(--text);
   padding: 32px;
   box-sizing: border-box;
   height: 100vh;
   overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("images/ -8.jpg") center / cover no-repeat;
 }
 
 .wrapper {
@@ -160,8 +163,11 @@ body {
   .top-nav {
     flex-wrap: wrap;
   }
+  .top-nav .nav-image-btn {
+    width: 28%;
+  }
   .bottom-collage {
-    flex-direction: column;
+    height: 140px;
   }
 }
 </style>
